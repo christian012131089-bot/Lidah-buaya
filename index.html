@@ -1,0 +1,664 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body { font-family: 'Poppins', sans-serif; }
+
+  .infografis {
+    background: linear-gradient(160deg, #0d4a1f 0%, #1a6b2e 40%, #2d8a45 100%);
+    min-height: 100vh;
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .bg-circles {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; overflow: hidden; z-index: 0;
+  }
+
+  .bg-circles circle { animation: floatCircle 8s ease-in-out infinite; opacity: 0.06; }
+  .bg-circles circle:nth-child(2) { animation-delay: -2s; }
+  .bg-circles circle:nth-child(3) { animation-delay: -4s; }
+  .bg-circles circle:nth-child(4) { animation-delay: -6s; }
+
+  @keyframes floatCircle {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .content { position: relative; z-index: 1; }
+
+  /* HERO SECTION */
+  .hero {
+    text-align: center;
+    padding: 32px 20px 20px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-plant {
+    margin: 0 auto 12px;
+    width: 100px;
+    height: 100px;
+    animation: plantGrow 1.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  }
+
+  @keyframes plantGrow {
+    from { opacity: 0; transform: scale(0) rotate(-10deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: #b8f5cc;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.1;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .hero h1 span { color: #7dff9b; }
+
+  .hero-latin {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    padding: 0 16px;
+    margin: 20px 0 0;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 8px 4px;
+    border-radius: 12px;
+    border: 1.5px solid rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.7);
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .tab-btn.active {
+    background: #7dff9b;
+    border-color: #7dff9b;
+    color: #0d4a1f;
+    box-shadow: 0 4px 15px rgba(125,255,155,0.4);
+    transform: translateY(-2px);
+  }
+
+  .tab-btn:hover:not(.active) {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+  }
+
+  /* PANELS */
+  .panels { padding: 16px; animation: fadeUp 0.8s 0.5s ease both; }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: panelIn 0.4s ease both; }
+
+  @keyframes panelIn {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  /* CARDS */
+  .card {
+    background: rgba(255,255,255,0.95);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .card-icon {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .card-title { font-size: 14px; font-weight: 700; color: #0d4a1f; }
+  .card-sub { font-size: 10px; color: #5a9070; font-weight: 500; }
+
+  /* KANDUNGAN */
+  .nutrisi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .nutrisi-item {
+    background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid #c8e6c9;
+    transition: transform 0.2s;
+  }
+
+  .nutrisi-item:hover { transform: scale(1.03); }
+
+  .nutrisi-icon { font-size: 22px; margin-bottom: 4px; }
+  .nutrisi-name { font-size: 10px; font-weight: 700; color: #1b5e20; }
+  .nutrisi-desc { font-size: 9px; color: #558b2f; margin-top: 2px; }
+
+  .senyawa-list { list-style: none; }
+
+  .senyawa-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px dashed #e8f5e9;
+    font-size: 11px;
+    color: #2e7d32;
+  }
+
+  .senyawa-item:last-child { border-bottom: none; }
+
+  .senyawa-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .senyawa-bold { font-weight: 700; color: #1b5e20; min-width: 90px; }
+
+  /* MANFAAT */
+  .manfaat-list { display: flex; flex-direction: column; gap: 8px; }
+
+  .manfaat-item {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: #f9fbe7;
+    border-radius: 12px;
+    padding: 10px 12px;
+    border-left: 4px solid;
+    transition: transform 0.2s;
+  }
+
+  .manfaat-item:hover { transform: translateX(4px); }
+
+  .manfaat-emoji { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+  .manfaat-title { font-size: 12px; font-weight: 700; color: #1b5e20; }
+  .manfaat-desc { font-size: 10px; color: #558b2f; margin-top: 2px; line-height: 1.4; }
+
+  /* BUDIDAYA */
+  .step-list { display: flex; flex-direction: column; gap: 0; }
+
+  .step-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 10px 0;
+    position: relative;
+  }
+
+  .step-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 16px; top: 36px;
+    width: 2px; height: calc(100% - 16px);
+    background: linear-gradient(to bottom, #a5d6a7, transparent);
+  }
+
+  .step-num {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2e7d32, #66bb6a);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 3px 10px rgba(46,125,50,0.4);
+    z-index: 1;
+    position: relative;
+  }
+
+  .step-content { flex: 1; }
+  .step-title { font-size: 12px; font-weight: 700; color: #1b5e20; }
+  .step-desc { font-size: 10px; color: #558b2f; margin-top: 2px; line-height: 1.4; }
+
+  .tip-box {
+    background: linear-gradient(135deg, #fff8e1, #fff3e0);
+    border-radius: 12px;
+    padding: 12px;
+    border: 1px solid #ffe082;
+    margin-top: 4px;
+  }
+
+  .tip-title { font-size: 11px; font-weight: 700; color: #e65100; margin-bottom: 6px; }
+  .tip-item { font-size: 10px; color: #bf360c; margin-bottom: 4px; padding-left: 14px; position: relative; line-height: 1.4; }
+  .tip-item::before { content: '✓'; position: absolute; left: 0; color: #e65100; font-weight: 700; }
+
+  /* CARA PENGGUNAAN */
+  .penggunaan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+  .penggunaan-item {
+    background: linear-gradient(135deg, #e8f5e9, #f9fbe7);
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+    border: 1px solid #c8e6c9;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .penggunaan-item:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(46,125,50,0.2); }
+
+  .penggunaan-icon { font-size: 26px; margin-bottom: 6px; }
+  .penggunaan-title { font-size: 11px; font-weight: 700; color: #1b5e20; }
+  .penggunaan-steps { font-size: 9px; color: #558b2f; margin-top: 4px; line-height: 1.5; text-align: left; }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 16px 20px 24px;
+    animation: fadeUp 0.8s 0.7s ease both;
+  }
+
+  .footer-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 10px;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .footer-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: #7dff9b;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.4); opacity: 0.6; }
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap { margin-bottom: 10px; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 9px; font-weight: 600; color: #2e7d32; margin-bottom: 3px; }
+  .progress-bar { height: 6px; background: #e8f5e9; border-radius: 10px; overflow: hidden; }
+  .progress-fill {
+    height: 100%; border-radius: 10px;
+    background: linear-gradient(90deg, #43a047, #7dff9b);
+    animation: fillBar 1.2s ease both;
+  }
+
+  @keyframes fillBar {
+    from { width: 0 !important; }
+    to { }
+  }
+</style>
+
+<div class="infografis">
+  <svg class="bg-circles" viewBox="0 0 380 800" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <circle cx="350" cy="80" r="120" fill="white"/>
+    <circle cx="30" cy="300" r="90" fill="white"/>
+    <circle cx="380" cy="500" r="100" fill="white"/>
+    <circle cx="50" cy="650" r="70" fill="white"/>
+  </svg>
+
+  <div class="content">
+    <!-- HERO -->
+    <div class="hero">
+      <svg class="hero-plant" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="50" cy="88" rx="22" ry="6" fill="rgba(0,0,0,0.15)"/>
+        <rect x="46" y="68" width="8" height="22" rx="4" fill="#8B5E3C"/>
+        <ellipse cx="50" cy="72" rx="12" ry="10" fill="#388E3C"/>
+        <path d="M50 30 C30 35 15 50 20 65 C25 55 35 50 50 55" fill="#43A047" opacity="0.9"/>
+        <path d="M50 30 C70 35 85 50 80 65 C75 55 65 50 50 55" fill="#43A047" opacity="0.9"/>
+        <path d="M50 18 C35 25 28 42 35 55 C38 45 43 38 50 38" fill="#66BB6A"/>
+        <path d="M50 18 C65 25 72 42 65 55 C62 45 57 38 50 38" fill="#66BB6A"/>
+        <path d="M50 8 C42 15 40 28 45 38 C47 30 49 22 50 22" fill="#A5D6A7"/>
+        <path d="M50 8 C58 15 60 28 55 38 C53 30 51 22 50 22" fill="#A5D6A7"/>
+        <ellipse cx="50" cy="10" rx="5" ry="4" fill="#C8E6C9"/>
+        <ellipse cx="28" cy="50" rx="3" ry="5" fill="#AED581" transform="rotate(-30 28 50)"/>
+        <ellipse cx="72" cy="50" rx="3" ry="5" fill="#AED581" transform="rotate(30 72 50)"/>
+      </svg>
+
+      <div class="hero-tag">🌿 Tanaman Ajaib</div>
+      <h1><span>Lidah Buaya</span><br>Si Tanaman Serbaguna</h1>
+      <p class="hero-latin">Aloe vera (L.) Burm.f.</p>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showTab('kandungan')">🧪 Nutrisi</button>
+      <button class="tab-btn" onclick="showTab('manfaat')">💚 Manfaat</button>
+      <button class="tab-btn" onclick="showTab('budidaya')">🌱 Budidaya</button>
+      <button class="tab-btn" onclick="showTab('penggunaan')">📋 Cara Pakai</button>
+    </div>
+
+    <!-- PANELS -->
+    <div class="panels">
+
+      <!-- KANDUNGAN -->
+      <div class="panel active" id="panel-kandungan">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background:#e8f5e9;">🧬</div>
+            <div>
+              <div class="card-title">Kandungan Utama</div>
+              <div class="card-sub">96% air, 4% senyawa aktif</div>
+            </div>
+          </div>
+          <div class="nutrisi-grid">
+            <div class="nutrisi-item">
+              <div class="nutrisi-icon">💊</div>
+              <div class="nutrisi-name">Vitamin</div>
+              <div class="nutrisi-desc">A, B1, B2, B3<br>B6, B12, C, E</div>
+            </div>
+            <div class="nutrisi-item">
+              <div class="nutrisi-icon">⚡</div>
+              <div class="nutrisi-name">Mineral</div>
+              <div class="nutrisi-desc">Ca, Mg, Zn, Fe<br>K, Na, Cu, Mn</div>
+            </div>
+            <div class="nutrisi-item">
+              <div class="nutrisi-icon">🔬</div>
+              <div class="nutrisi-name">Enzim</div>
+              <div class="nutrisi-desc">Aliiase, Amilase<br>Lipase, Fosfatase</div>
+            </div>
+            <div class="nutrisi-item">
+              <div class="nutrisi-icon">🛡️</div>
+              <div class="nutrisi-name">Asam Amino</div>
+              <div class="nutrisi-desc">20 jenis asam<br>amino esensial</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background:#e3f2fd;">⚗️</div>
+            <div>
+              <div class="card-title">Senyawa Aktif Penting</div>
+              <div class="card-sub">Zat bioaktif yang bermanfaat</div>
+            </div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Acemannan (Polisakarida)</span><span>85%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:85%;background:linear-gradient(90deg,#2e7d32,#7dff9b);"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Aloin (Antiseptik)</span><span>70%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:70%;background:linear-gradient(90deg,#1565c0,#64b5f6);"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Antrakuinon</span><span>60%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:60%;background:linear-gradient(90deg,#6a1b9a,#ce93d8);"></div></div>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-label"><span>Asam Salisilat</span><span>55%</span></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:55%;background:linear-gradient(90deg,#bf360c,#ff8a65);"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- MANFAAT -->
+      <div class="panel" id="panel-manfaat">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background:#fce4ec;">❤️</div>
+            <div>
+              <div class="card-title">Manfaat Kesehatan</div>
+              <div class="card-sub">Berbasis penelitian ilmiah</div>
+            </div>
+          </div>
+          <div class="manfaat-list">
+            <div class="manfaat-item" style="border-color:#43a047;">
+              <div class="manfaat-emoji">🔥</div>
+              <div>
+                <div class="manfaat-title">Anti-inflamasi</div>
+                <div class="manfaat-desc">Mengurangi peradangan dan meredakan rasa sakit secara alami</div>
+              </div>
+            </div>
+            <div class="manfaat-item" style="border-color:#1e88e5;">
+              <div class="manfaat-emoji">💧</div>
+              <div>
+                <div class="manfaat-title">Menjaga Hidrasi</div>
+                <div class="manfaat-desc">Meningkatkan kadar air dalam tubuh dan mencegah dehidrasi</div>
+              </div>
+            </div>
+            <div class="manfaat-item" style="border-color:#8e24aa;">
+              <div class="manfaat-emoji">🦠</div>
+              <div>
+                <div class="manfaat-title">Antimikroba</div>
+                <div class="manfaat-desc">Membunuh bakteri & jamur penyebab infeksi kulit</div>
+              </div>
+            </div>
+            <div class="manfaat-item" style="border-color:#f4511e;">
+              <div class="manfaat-emoji">🩺</div>
+              <div>
+                <div class="manfaat-title">Luka Bakar & Luka</div>
+                <div class="manfaat-desc">Mempercepat penyembuhan luka dan mengurangi bekas luka</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background:#f3e5f5;">✨</div>
+            <div>
+              <div class="card-title">Manfaat Kecantikan</div>
+              <div class="card-sub">Perawatan kulit alami</div>
+            </div>
+          </div>
+          <div class="manfaat-list">
+            <div class="manfaat-item" style="border-color:#d81b60;">
+              <div class="manfaat-emoji">🌸</div>
+              <div>
+                <div class="manfaat-title">Melembapkan Kulit</div>
+                <div class="manfaat-desc">Gel aloe vera meresap cepat tanpa membuat kulit berminyak</div>
+              </div>
+            </div>
+            <div class="manfaat-item" style="border-color:#ffd600;">
+              <div class="manfaat-emoji">☀️</div>
+              <div>
+                <div class="manfaat-title">Meredakan Sunburn</div>
+                <div class="manfaat-desc">Mendinginkan dan memperbaiki kulit akibat paparan sinar UV</div>
+              </div>
+            </div>
+            <div class="manfaat-item" style="border-color:#26a69a;">
+              <div class="manfaat-emoji">💆</div>
+              <div>
+                <div class="manfaat-title">Perawatan Rambut</div>
+                <div class="manfaat-desc">Memperkuat akar rambut dan mengatasi ketombe secara alami</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUDIDAYA -->
+      <div class="panel" id="panel-budidaya">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background:#e8f5e9;">🌱</div>
+            <div>
+              <div class="card-title">Cara Budidaya</div>
+              <div class="card-sub">Mudah ditanam di rumah</div>
+            </div>
+          </div>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div class="step-content">
+                <div class="step-title">Persiapan Media Tanam</div>
+                <div class="step-desc">Campurkan tanah, pasir, dan kompos (1:1:1). Gunakan pot berlubang untuk drainase baik.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div class="step-content">
+                <div class="step-title">Pilih Bibit Berkualitas</div>
+                <div class="step-desc">Gunakan anakan (offset) dari induk sehat, minimal 10 cm. Angin-anginkan selama 1–2 hari.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div class="step-content">
+                <div class="step-title">Penanaman</div>
+                <div class="step-desc">Tanam anakan sedalam 5 cm. Padatkan tanah perlahan. Siram sedikit setelah tanam.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div class="step-content">
+                <div class="step-title">Perawatan Rutin</div>
+                <div class="step-desc">Siram 1–2 kali seminggu. Letakkan di tempat terkena sinar matahari 6–8 jam/hari.</div>
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">5</div>
+              <div class="step-content">
+                <div class="step-title">Pemanenan</div>
+                <div class="step-desc">Siap panen setelah 8–12 bulan. Potong daun tua dari pangkal menggunakan pisau steril.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tip-box">
+            <div class="tip-title">⚠️ Tips Penting Perawatan</div>
+            <div class="tip-item">Jangan terlalu sering disiram — lebih bahaya dari kekurangan air</div>
+            <div class="tip-item">Hindari genangan air agar akar tidak membusuk</div>
+            <div class="tip-item">Ganti pot setiap 2 tahun atau saat akar penuh</div>
+            <div class="tip-item">Pupuk kompos cukup 2–3 bulan sekali</div>
+            <div class="tip-item">Suhu ideal: 20°C – 30°C</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARA PENGGUNAAN -->
+      <div class="panel" id="panel-penggunaan">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-icon" style="background:#e0f7fa;">📋</div>
+            <div>
+              <div class="card-title">Cara Menggunakan</div>
+              <div class="card-sub">Panduan penggunaan yang benar</div>
+            </div>
+          </div>
+          <div class="penggunaan-grid">
+            <div class="penggunaan-item">
+              <div class="penggunaan-icon">🧴</div>
+              <div class="penggunaan-title">Masker Wajah</div>
+              <div class="penggunaan-steps">
+                1. Ambil gel segar<br>
+                2. Oleskan merata<br>
+                3. Diamkan 20 menit<br>
+                4. Bilas air dingin
+              </div>
+            </div>
+            <div class="penggunaan-item">
+              <div class="penggunaan-icon">🍹</div>
+              <div class="penggunaan-title">Minuman Sehat</div>
+              <div class="penggunaan-steps">
+                1. Cuci bersih daun<br>
+                2. Ambil gel bening<br>
+                3. Blender + madu<br>
+                4. Minum segera
+              </div>
+            </div>
+            <div class="penggunaan-item">
+              <div class="penggunaan-icon">🩹</div>
+              <div class="penggunaan-title">Obat Luka</div>
+              <div class="penggunaan-steps">
+                1. Bersihkan luka<br>
+                2. Oleskan gel tipis<br>
+                3. Tutup dengan kasa<br>
+                4. Ganti 2× sehari
+              </div>
+            </div>
+            <div class="penggunaan-item">
+              <div class="penggunaan-icon">💆</div>
+              <div class="penggunaan-title">Perawatan Rambut</div>
+              <div class="penggunaan-steps">
+                1. Ambil gel cukup<br>
+                2. Pijat ke kulit kepala<br>
+                3. Diamkan 30 menit<br>
+                4. Keramas bersih
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tip-box">
+            <div class="tip-title" style="color:#1b5e20;">✅ Hal yang Perlu Diperhatikan</div>
+            <div class="tip-item" style="color:#2e7d32;">Lakukan uji alergi di kulit pergelangan tangan dahulu</div>
+            <div class="tip-item" style="color:#2e7d32;">Hindari bagian kuning (aloin) jika dikonsumsi — cuci bersih</div>
+            <div class="tip-item" style="color:#2e7d32;">Ibu hamil konsultasi dokter sebelum mengonsumsi</div>
+            <div class="tip-item" style="color:#2e7d32;">Gel segar lebih baik dari produk olahan</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-badge">
+        <div class="footer-dot"></div>
+        <span>Informasi berbasis riset ilmiah terpercaya</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function showTab(tab) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + tab).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
