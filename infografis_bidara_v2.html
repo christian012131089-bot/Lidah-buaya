@@ -1,0 +1,377 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Poppins',sans-serif;}
+
+.app{background:linear-gradient(155deg,#1c0e00 0%,#3b2000 40%,#2a4a10 100%);min-height:100vh;position:relative;overflow:hidden;}
+
+.orb{position:absolute;border-radius:50%;pointer-events:none;}
+.o1{width:250px;height:250px;background:radial-gradient(circle,rgba(160,100,10,0.13),transparent);top:-80px;right:-80px;animation:float1 9s ease-in-out infinite;}
+.o2{width:180px;height:180px;background:radial-gradient(circle,rgba(50,110,10,0.13),transparent);top:320px;left:-70px;animation:float1 7s ease-in-out infinite reverse;}
+.o3{width:200px;height:200px;background:radial-gradient(circle,rgba(160,100,10,0.09),transparent);bottom:160px;right:-60px;animation:float1 11s ease-in-out infinite;}
+@keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-22px)}}
+
+.wrap{position:relative;z-index:1;}
+
+/* HERO */
+.hero{text-align:center;padding:34px 20px 20px;animation:fadeD .8s ease both;}
+@keyframes fadeD{from{opacity:0;transform:translateY(-28px)}to{opacity:1;transform:translateY(0)}}
+
+.hero-svg{width:115px;height:115px;margin:0 auto 14px;animation:pop 1.2s cubic-bezier(.34,1.56,.64,1) both;}
+@keyframes pop{from{opacity:0;transform:scale(0) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+
+.tag{display:inline-block;background:rgba(200,150,40,0.18);color:#f5c842;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 14px;border-radius:20px;border:1px solid rgba(200,150,40,0.35);margin-bottom:10px;}
+.hero h1{font-size:30px;font-weight:900;color:#fff;line-height:1.1;text-shadow:0 2px 22px rgba(0,0,0,0.45);}
+.hero h1 em{color:#f5c842;font-style:normal;}
+.latin{font-size:11px;color:rgba(255,255,255,0.45);font-style:italic;margin-top:5px;}
+
+.fact-row{display:flex;gap:8px;margin-top:14px;justify-content:center;}
+.fact-chip{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:12px;padding:8px 12px;text-align:center;flex:1;max-width:90px;}
+.fact-num{font-size:16px;font-weight:900;color:#f5c842;}
+.fact-lbl{font-size:8px;color:rgba(255,255,255,0.55);margin-top:2px;line-height:1.3;}
+
+/* TABS */
+.tabs{display:flex;gap:5px;padding:0 14px;margin:18px 0 0;animation:fadeU .8s .3s ease both;}
+@keyframes fadeU{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.tbtn{flex:1;padding:8px 3px;border-radius:12px;border:1.5px solid rgba(200,150,40,0.22);background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.55);font-family:'Poppins',sans-serif;font-size:9px;font-weight:600;cursor:pointer;transition:all .3s;text-align:center;text-transform:uppercase;letter-spacing:.3px;}
+.tbtn.on{background:linear-gradient(135deg,#7a4800,#d4963a);border-color:#d4963a;color:#fff8ee;box-shadow:0 4px 14px rgba(212,150,58,.4);transform:translateY(-2px);}
+.tbtn:hover:not(.on){background:rgba(255,255,255,0.1);color:#fff;}
+
+/* PANELS */
+.panels{padding:14px;}
+.panel{display:none;}
+.panel.on{display:block;animation:slide .35s ease both;}
+@keyframes slide{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:translateX(0)}}
+
+/* CARD */
+.card{background:rgba(255,248,232,0.97);border-radius:20px;padding:16px;margin-bottom:12px;box-shadow:0 6px 30px rgba(0,0,0,0.22);}
+.chdr{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.cico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.cttl{font-size:14px;font-weight:700;color:#3a1e00;}
+.csub{font-size:10px;color:#8a5e28;font-weight:500;}
+
+/* GRID 2-col */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.gitem{background:linear-gradient(135deg,#fdf2d8,#fef9ee);border-radius:12px;padding:10px;text-align:center;border:1px solid #e6c46a;}
+.gico{font-size:22px;margin-bottom:4px;}
+.gnm{font-size:10px;font-weight:700;color:#5a3000;}
+.gdesc{font-size:9px;color:#8a5e28;margin-top:2px;line-height:1.4;}
+
+/* PROGRESS */
+.pw{margin-bottom:10px;}
+.pl{display:flex;justify-content:space-between;font-size:9px;font-weight:600;color:#6a3e00;margin-bottom:3px;}
+.pb{height:6px;background:#edd9a0;border-radius:10px;overflow:hidden;}
+.pf{height:100%;border-radius:10px;animation:bar 1.2s ease both;}
+@keyframes bar{from{width:0!important}}
+
+/* MANFAAT ITEM */
+.mlist{display:flex;flex-direction:column;gap:8px;}
+.mitem{display:flex;align-items:flex-start;gap:10px;border-radius:12px;padding:10px 12px;border-left:4px solid;}
+.mico{font-size:21px;flex-shrink:0;}
+.mttl{font-size:12px;font-weight:700;color:#3a1e00;}
+.mdesc{font-size:10px;color:#6a4018;margin-top:2px;line-height:1.4;}
+
+/* STEPS */
+.slist{display:flex;flex-direction:column;}
+.sitem{display:flex;gap:12px;align-items:flex-start;padding:10px 0;position:relative;}
+.sitem:not(:last-child)::after{content:'';position:absolute;left:14px;top:32px;width:2px;height:calc(100% - 12px);background:linear-gradient(to bottom,#c8902a,transparent);}
+.snum{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#6a3600,#c8902a);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 3px 10px rgba(100,50,0,.4);z-index:1;position:relative;}
+.sttl{font-size:12px;font-weight:700;color:#3a1e00;}
+.sdesc{font-size:10px;color:#6a4018;margin-top:2px;line-height:1.4;}
+
+/* TIP */
+.tipbox{background:linear-gradient(135deg,#fef8e2,#fef2cc);border-radius:12px;padding:12px;border:1px solid #e6c46a;}
+.tipttl{font-size:11px;font-weight:700;color:#7a4400;margin-bottom:6px;}
+.tipitem{font-size:10px;color:#5a3000;margin-bottom:4px;padding-left:14px;position:relative;line-height:1.4;}
+.tipitem::before{content:'✓';position:absolute;left:0;color:#c8902a;font-weight:700;}
+
+/* PENGGUNAAN */
+.pitem{background:linear-gradient(135deg,#fdf2d8,#fef9ee);border-radius:14px;padding:12px 10px;text-align:center;border:1px solid #e6c46a;}
+.pico{font-size:26px;margin-bottom:6px;}
+.pttl{font-size:11px;font-weight:700;color:#3a1e00;}
+.pstep{font-size:9px;color:#6a4018;margin-top:4px;line-height:1.5;text-align:left;}
+
+/* QR */
+.qr-sec{margin:0 14px 14px;background:rgba(255,248,232,0.97);border-radius:20px;padding:18px 14px;box-shadow:0 6px 30px rgba(0,0,0,0.22);text-align:center;}
+.qr-lbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#8a5e28;margin-bottom:14px;}
+.qr-outer{display:inline-block;background:linear-gradient(135deg,#6a3600,#c8902a);padding:4px;border-radius:16px;}
+.qr-in{background:#fff;border-radius:13px;padding:12px;position:relative;display:inline-block;}
+.qr-scanline{position:absolute;left:12px;right:12px;height:2px;background:linear-gradient(90deg,transparent,#c8902a,transparent);animation:sc 2s ease-in-out infinite;pointer-events:none;z-index:10;border-radius:1px;}
+@keyframes sc{0%{top:12px;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:calc(100% - 14px);opacity:0}}
+.qr-logo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:30px;height:30px;background:#fff;border:2px solid #c8902a;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:15px;z-index:5;pointer-events:none;}
+.qr-url{display:inline-flex;align-items:center;gap:6px;background:#fdf2d8;border:1px solid #e6c46a;border-radius:20px;padding:5px 14px;font-size:10px;font-weight:600;color:#7a4400;margin-top:12px;}
+.qr-hint{font-size:10px;color:#a07840;margin-top:7px;line-height:1.5;}
+
+/* FOOTER */
+.footer{background:linear-gradient(135deg,#150a00,#2a1400);padding:22px 16px 30px;}
+.school-wrap{text-align:center;margin-bottom:16px;}
+.school-card{display:inline-flex;align-items:center;gap:10px;background:rgba(212,150,58,0.1);border:1px solid rgba(212,150,58,0.28);border-radius:16px;padding:10px 18px;}
+.sch-ico{font-size:26px;}
+.sch-info{text-align:left;}
+.sch-name{font-size:12px;font-weight:700;color:#f5c842;line-height:1.3;}
+.sch-year{font-size:9px;color:rgba(245,200,66,0.55);margin-top:2px;}
+
+.divider{display:flex;align-items:center;gap:10px;margin:14px 0 12px;}
+.div-line{flex:1;height:1px;background:rgba(255,255,255,0.08);}
+.div-txt{font-size:9px;color:rgba(255,255,255,0.25);letter-spacing:1.5px;text-transform:uppercase;white-space:nowrap;}
+
+.ht-wrap{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;}
+.ht{display:inline-block;background:rgba(212,150,58,0.1);border:1px solid rgba(212,150,58,0.25);border-radius:20px;padding:5px 12px;font-size:10px;font-weight:600;color:#f5c842;animation:fadeU .5s ease both;}
+.ht:nth-child(1){animation-delay:.1s}
+.ht:nth-child(2){animation-delay:.2s}
+.ht:nth-child(3){animation-delay:.3s}
+.ht:nth-child(4){animation-delay:.4s}
+
+.foot-line{text-align:center;margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.06);}
+.fdot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#f5c842;animation:pulse 1.5s ease-in-out infinite;margin-right:6px;vertical-align:middle;}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:.5}}
+.ftxt{font-size:10px;color:rgba(255,255,255,0.28);vertical-align:middle;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+
+  <div class="wrap">
+    <!-- HERO -->
+    <div class="hero">
+      <svg class="hero-svg" viewBox="0 0 110 110" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="55" cy="98" rx="26" ry="7" fill="rgba(0,0,0,0.2)"/>
+        <rect x="51" y="74" width="8" height="26" rx="4" fill="#7a4a00"/>
+        <ellipse cx="55" cy="78" rx="15" ry="12" fill="#4a7800"/>
+        <path d="M55 30 C26 36 10 58 17 75 C26 62 40 56 55 62" fill="#5a9200" opacity=".95"/>
+        <path d="M55 30 C84 36 100 58 93 75 C84 62 70 56 55 62" fill="#5a9200" opacity=".95"/>
+        <path d="M55 15 C34 24 26 48 35 62 C39 50 46 41 55 41" fill="#78b400"/>
+        <path d="M55 15 C76 24 84 48 75 62 C71 50 64 41 55 41" fill="#78b400"/>
+        <path d="M55 4 C43 13 41 32 47 44 C50 34 53 22 55 22" fill="#a8d820"/>
+        <path d="M55 4 C67 13 69 32 63 44 C60 34 57 22 55 22" fill="#a8d820"/>
+        <circle cx="36" cy="54" r="5" fill="#d4a020"/>
+        <circle cx="74" cy="54" r="5" fill="#d4a020"/>
+        <circle cx="43" cy="65" r="4" fill="#e8b830"/>
+        <circle cx="67" cy="65" r="4" fill="#e8b830"/>
+        <circle cx="55" cy="70" r="4" fill="#f5d040"/>
+        <ellipse cx="55" cy="6" rx="5" ry="4" fill="#cce870"/>
+      </svg>
+      <div class="tag">🌿 Tanaman Herbal Unggulan</div>
+      <h1>Pohon <em>Bidara</em><br>Tanaman Serbaguna</h1>
+      <p class="latin">Ziziphus mauritiana Lam.</p>
+      <div class="fact-row">
+        <div class="fact-chip"><div class="fact-num">200+</div><div class="fact-lbl">Spesies Ziziphus</div></div>
+        <div class="fact-chip"><div class="fact-num">40°C</div><div class="fact-lbl">Tahan Suhu Tinggi</div></div>
+        <div class="fact-chip"><div class="fact-num">10m</div><div class="fact-lbl">Tinggi Maksimal</div></div>
+      </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tbtn on" onclick="showTab('nutrisi',this)">🧪 Nutrisi</button>
+      <button class="tbtn" onclick="showTab('manfaat',this)">💚 Manfaat</button>
+      <button class="tbtn" onclick="showTab('budidaya',this)">🌱 Budidaya</button>
+      <button class="tbtn" onclick="showTab('penggunaan',this)">📋 Cara Pakai</button>
+    </div>
+
+    <div class="panels">
+
+      <!-- NUTRISI -->
+      <div class="panel on" id="p-nutrisi">
+        <div class="card">
+          <div class="chdr"><div class="cico" style="background:#fdf2d8;">🧬</div><div><div class="cttl">Kandungan Utama</div><div class="csub">Kaya nutrisi penting untuk tubuh</div></div></div>
+          <div class="grid2">
+            <div class="gitem"><div class="gico">💊</div><div class="gnm">Vitamin</div><div class="gdesc">A, B1, B2, B3<br>C, E, K</div></div>
+            <div class="gitem"><div class="gico">⚡</div><div class="gnm">Mineral</div><div class="gdesc">Ca, Fe, Mg<br>K, Zn, P, Na</div></div>
+            <div class="gitem"><div class="gico">🌿</div><div class="gnm">Flavonoid</div><div class="gdesc">Quercetin, Rutin<br>Kaempferol</div></div>
+            <div class="gitem"><div class="gico">🛡️</div><div class="gnm">Saponin</div><div class="gdesc">Ziziphin<br>Jujubosida A&B</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chdr"><div class="cico" style="background:#fdf2d8;">⚗️</div><div><div class="cttl">Senyawa Bioaktif</div><div class="csub">Kandungan fungsional utama bidara</div></div></div>
+          <div class="pw"><div class="pl"><span>Flavonoid (Antioksidan)</span><span>88%</span></div><div class="pb"><div class="pf" style="width:88%;background:linear-gradient(90deg,#7a4800,#f5c842);"></div></div></div>
+          <div class="pw"><div class="pl"><span>Saponin (Antiseptik)</span><span>75%</span></div><div class="pb"><div class="pf" style="width:75%;background:linear-gradient(90deg,#2e6b00,#80cc30);"></div></div></div>
+          <div class="pw"><div class="pl"><span>Tanin (Antimikroba)</span><span>68%</span></div><div class="pb"><div class="pf" style="width:68%;background:linear-gradient(90deg,#005578,#30b4d4);"></div></div></div>
+          <div class="pw"><div class="pl"><span>Alkaloid (Anti-inflamasi)</span><span>60%</span></div><div class="pb"><div class="pf" style="width:60%;background:linear-gradient(90deg,#680078,#c030f0);"></div></div></div>
+        </div>
+      </div>
+
+      <!-- MANFAAT -->
+      <div class="panel" id="p-manfaat">
+        <div class="card">
+          <div class="chdr"><div class="cico" style="background:#fdf2d8;">❤️</div><div><div class="cttl">Manfaat Kesehatan</div><div class="csub">Terbukti secara ilmiah</div></div></div>
+          <div class="mlist">
+            <div class="mitem" style="background:#fef6e4;border-color:#c8902a;"><div class="mico">🛡️</div><div><div class="mttl">Antioksidan Tinggi</div><div class="mdesc">Melawan radikal bebas, mencegah penuaan dini dan kerusakan sel tubuh</div></div></div>
+            <div class="mitem" style="background:#eef6e4;border-color:#5a8800;"><div class="mico">🦠</div><div><div class="mttl">Antimikroba & Antiseptik</div><div class="mdesc">Efektif membunuh bakteri, jamur, dan menghambat pertumbuhan virus</div></div></div>
+            <div class="mitem" style="background:#e4eef6;border-color:#007898;"><div class="mico">💊</div><div><div class="mttl">Mengontrol Gula Darah</div><div class="mdesc">Kandungan saponin membantu mengatur kadar glukosa dalam darah</div></div></div>
+            <div class="mitem" style="background:#f6e4f0;border-color:#980038;"><div class="mico">🫀</div><div><div class="mttl">Menjaga Kesehatan Jantung</div><div class="mdesc">Flavonoid bidara membantu menurunkan tekanan darah dan kolesterol</div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chdr"><div class="cico" style="background:#fdf2d8;">✨</div><div><div class="cttl">Manfaat Kecantikan</div><div class="csub">Perawatan alami dari alam</div></div></div>
+          <div class="mlist">
+            <div class="mitem" style="background:#fef6e4;border-color:#e8a020;"><div class="mico">🌸</div><div><div class="mttl">Merawat Kulit Wajah</div><div class="mdesc">Mengatasi jerawat, flek hitam, dan mencerahkan kulit secara alami</div></div></div>
+            <div class="mitem" style="background:#eef6e4;border-color:#4a8800;"><div class="mico">💆</div><div><div class="mttl">Perawatan Rambut</div><div class="mdesc">Memperkuat akar rambut, mengurangi kerontokan dan mengatasi ketombe</div></div></div>
+            <div class="mitem" style="background:#e4eef6;border-color:#006888;"><div class="mico">🧴</div><div><div class="mttl">Melembapkan Kulit</div><div class="mdesc">Ekstrak daun bidara menjaga kelembapan kulit dan mencegah kulit kering</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BUDIDAYA -->
+      <div class="panel" id="p-budidaya">
+        <div class="card">
+          <div class="chdr"><div class="cico" style="background:#fdf2d8;">🌱</div><div><div class="cttl">Cara Budidaya Bidara</div><div class="csub">Tumbuh subur di iklim tropis Indonesia</div></div></div>
+          <div class="slist">
+            <div class="sitem"><div class="snum">1</div><div><div class="sttl">Persiapan Bibit</div><div class="sdesc">Gunakan biji bidara matang atau stek batang sepanjang 20 cm. Rendam biji selama 24 jam agar cepat berkecambah.</div></div></div>
+            <div class="sitem"><div class="snum">2</div><div><div class="sttl">Media Tanam</div><div class="sdesc">Campurkan tanah merah, pasir, dan pupuk kandang perbandingan 2:1:1. Bidara menyukai pH tanah 6–7,5.</div></div></div>
+            <div class="sitem"><div class="snum">3</div><div><div class="sttl">Penanaman</div><div class="sdesc">Tanam di pot besar atau langsung di lahan. Jarak antar pohon minimal 3–4 meter untuk pertumbuhan optimal.</div></div></div>
+            <div class="sitem"><div class="snum">4</div><div><div class="sttl">Penyiraman & Pemupukan</div><div class="sdesc">Siram 2× sehari saat masih muda. Setelah dewasa cukup 3× seminggu. Pupuk organik setiap 2 bulan sekali.</div></div></div>
+            <div class="sitem"><div class="snum">5</div><div><div class="sttl">Panen</div><div class="sdesc">Daun bisa dipetik mulai umur 6 bulan. Buah dipanen saat berwarna kuning kehijauan, sekitar 8–10 bulan.</div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tipbox">
+            <div class="tipttl">⚠️ Tips Perawatan Bidara</div>
+            <div class="tipitem">Bidara sangat tahan kekeringan, tidak perlu terlalu sering disiram</div>
+            <div class="tipitem">Butuh sinar matahari penuh minimal 6 jam per hari</div>
+            <div class="tipitem">Pangkas dahan kering agar tanaman tumbuh lebih lebat</div>
+            <div class="tipitem">Hindari genangan air di sekitar akar agar tidak membusuk</div>
+            <div class="tipitem">Suhu ideal 25°C – 40°C, sangat cocok untuk iklim Indonesia</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARA PAKAI -->
+      <div class="panel" id="p-penggunaan">
+        <div class="card">
+          <div class="chdr"><div class="cico" style="background:#fdf2d8;">📋</div><div><div class="cttl">Cara Penggunaan & Olahan</div><div class="csub">Manfaatkan bidara secara optimal</div></div></div>
+          <div class="grid2">
+            <div class="pitem"><div class="pico">🍵</div><div class="pttl">Teh Daun Bidara</div><div class="pstep">1. Ambil 7–10 lembar<br>2. Rebus 500ml air<br>3. Saring & sajikan<br>4. Minum 2× sehari</div></div>
+            <div class="pitem"><div class="pico">🧴</div><div class="pttl">Masker Wajah</div><div class="pstep">1. Haluskan daun segar<br>2. Tambahkan madu<br>3. Oleskan ke wajah<br>4. Bilas setelah 20 mnt</div></div>
+            <div class="pitem"><div class="pico">🍹</div><div class="pttl">Jus Buah Bidara</div><div class="pstep">1. Cuci buah bersih<br>2. Blender + air + madu<br>3. Saring ampasnya<br>4. Sajikan dingin</div></div>
+            <div class="pitem"><div class="pico">💆</div><div class="pttl">Sampo Herbal</div><div class="pstep">1. Remas 15 lembar<br>2. Campur air hangat<br>3. Keramas & pijat<br>4. Bilas hingga bersih</div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="tipbox">
+            <div class="tipttl" style="color:#5a3000;">✅ Hal yang Perlu Diperhatikan</div>
+            <div class="tipitem" style="color:#3a1e00;">Gunakan daun bidara segar untuk hasil paling maksimal</div>
+            <div class="tipitem" style="color:#3a1e00;">Ibu hamil dan menyusui konsultasi dokter sebelum konsumsi</div>
+            <div class="tipitem" style="color:#3a1e00;">Lakukan uji alergi terlebih dahulu pada kulit pergelangan tangan</div>
+            <div class="tipitem" style="color:#3a1e00;">Buah bidara kaya vitamin C, enak dikonsumsi langsung</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end panels -->
+
+    <!-- QR CODE -->
+    <div class="qr-sec">
+      <div class="qr-lbl">📲 Scan untuk info lengkap</div>
+      <div class="qr-outer">
+        <div class="qr-in">
+          <div class="qr-scanline"></div>
+          <canvas id="qrCanvas" width="200" height="200" style="display:block;"></canvas>
+          <div class="qr-logo">🌿</div>
+        </div>
+      </div>
+      <div class="qr-url">🔗 <span>bidara.herbal.info</span></div>
+      <div class="qr-hint">Arahkan kamera HP ke QR code<br>untuk membuka infografis ini</div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="school-wrap">
+        <div class="school-card">
+          <div class="sch-ico">🏫</div>
+          <div class="sch-info">
+            <div class="sch-name">SMAK PENABUR Kota Tangerang</div>
+            <div class="sch-year">Tahun Ajaran 2025 / 2026</div>
+          </div>
+        </div>
+      </div>
+      <div class="divider"><div class="div-line"></div><div class="div-txt">Program Kokurikuler</div><div class="div-line"></div></div>
+      <div class="ht-wrap">
+        <span class="ht">#Kokurikuler</span>
+        <span class="ht">#BESTProfilePancasila</span>
+        <span class="ht">#SMAKPENABURKotaTangerang</span>
+        <span class="ht">#2025/2026</span>
+      </div>
+      <div class="foot-line">
+        <span class="fdot"></span>
+        <span class="ftxt">Informasi berbasis penelitian ilmiah terpercaya</span>
+      </div>
+    </div>
+
+  </div><!-- end wrap -->
+</div><!-- end app -->
+
+<script>
+function showTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.tbtn').forEach(b => b.classList.remove('on'));
+  document.getElementById('p-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// Pure JS QR Generator — sharp square modules (kotak-kotak)
+(function(){
+  const EXP=new Uint8Array(512),LOG=new Uint8Array(256);
+  (function(){let x=1;for(let i=0;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&256)x^=285;}for(let i=255;i<512;i++)EXP[i]=EXP[i-255];})();
+  const mul=(a,b)=>a&&b?EXP[LOG[a]+LOG[b]]:0;
+  const pw=(a,b)=>EXP[(LOG[a]*b)%255];
+  function rsGen(n){let g=[1];for(let i=0;i<n;i++){const f=[1,pw(2,i)];const r=new Array(g.length+f.length-1).fill(0);for(let a=0;a<g.length;a++)for(let b=0;b<f.length;b++)r[a+b]^=mul(g[a],f[b]);g=r;}return g;}
+  function rsEnc(data,n){const g=rsGen(n);const m=[...data,...new Array(n).fill(0)];for(let i=0;i<data.length;i++){const c=m[i];if(c)for(let j=0;j<g.length;j++)m[i+j]^=mul(g[j],c);}return m.slice(data.length);}
+  function buildData(text){
+    const bytes=Array.from(text).map(c=>c.charCodeAt(0));
+    const bits=[];const push=(v,n)=>{for(let i=n-1;i>=0;i--)bits.push((v>>i)&1);};
+    push(4,4);push(bytes.length,8);bytes.forEach(b=>push(b,8));push(0,4);
+    while(bits.length%8)bits.push(0);
+    const cw=[];for(let i=0;i<bits.length;i+=8){let v=0;for(let j=0;j<8;j++)v=(v<<1)|bits[i+j];cw.push(v);}
+    const cap=16,pad=[0xEC,0x11];
+    while(cw.length<cap)cw.push(pad[(cw.length-Math.ceil(bits.length/8))%2]);
+    return[...cw,...rsEnc(cw,10)];
+  }
+  function makeQR(text){
+    const N=21,M=Array.from({length:N},()=>new Int8Array(N).fill(-1)),F=Array.from({length:N},()=>new Uint8Array(N));
+    function set(r,c,v,f=false){if(r<0||r>=N||c<0||c>=N)return;M[r][c]=v;if(f)F[r][c]=1;}
+    function finder(tr,tc){for(let r=-1;r<=7;r++)for(let c=-1;c<=7;c++){if(r<0||r>6||c<0||c>6)set(tr+r,tc+c,0,true);else set(tr+r,tc+c,(r===0||r===6||c===0||c===6)?1:(r>=2&&r<=4&&c>=2&&c<=4)?1:0,true);}}
+    finder(0,0);finder(0,N-7);finder(N-7,0);
+    for(let i=8;i<N-8;i++){set(6,i,i%2?0:1,true);set(i,6,i%2?0:1,true);}
+    set(N-8,8,1,true);
+    for(let i=0;i<=8;i++){F[8][i]=1;F[i][8]=1;}
+    for(let i=N-8;i<N;i++){F[8][i]=1;F[i][8]=1;}
+    const all=[];buildData(text).forEach(b=>{for(let i=7;i>=0;i--)all.push((b>>i)&1);});
+    let idx=0,up=true;
+    for(let col=N-1;col>=1;col-=2){
+      if(col===6)col=5;
+      const rows=up?Array.from({length:N},(_,i)=>N-1-i):Array.from({length:N},(_,i)=>i);up=!up;
+      for(const r of rows)for(const c of[col,col-1])if(c>=0&&!F[r][c])M[r][c]=(idx<all.length?all[idx++]:0)^(r%2===0?1:0);
+    }
+    const fmt=[1,0,1,0,0,0,1,0,0,1,0,0,1,0,1];
+    [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]].forEach(([r,c],i)=>M[r][c]=fmt[i]);
+    [[8,N-1],[8,N-2],[8,N-3],[8,N-4],[8,N-5],[8,N-6],[8,N-7],[N-8,8],[N-7,8],[N-6,8],[N-5,8],[N-4,8],[N-3,8],[N-2,8],[N-1,8]].forEach(([r,c],i)=>M[r][c]=fmt[i]);
+    M[N-8][8]=1;return M;
+  }
+  function render(){
+    const canvas=document.getElementById('qrCanvas');if(!canvas)return;
+    const ctx=canvas.getContext('2d'),S=canvas.width;
+    ctx.fillStyle='#fff';ctx.fillRect(0,0,S,S);
+    let mat;try{mat=makeQR('https://bidara.herbal.info');}catch(e){mat=null;}
+    if(mat){
+      const N=mat.length,cell=Math.floor(S/N),ox=Math.floor((S-cell*N)/2),oy=ox;
+      for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+        ctx.fillStyle=mat[r][c]===1?'#6a3600':'#fff';
+        ctx.fillRect(ox+c*cell,oy+r*cell,cell,cell);
+      }
+      ctx.strokeStyle='#c8902a';ctx.lineWidth=2;
+      [[0,0],[0,N-7],[N-7,0]].forEach(([fr,fc])=>ctx.strokeRect(ox+fc*cell+1,oy+fr*cell+1,7*cell-2,7*cell-2));
+    }
+  }
+  window.addEventListener('load',()=>setTimeout(render,120));
+})();
+</script>
+</body>
+</html>
